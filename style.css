@@ -1,0 +1,102 @@
+/* RESET Y ESTILO GENERAL */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: black;
+}
+
+/* PRIMERA PANTALLA - FONDO ROMÁNTICO */
+.container {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    animation: romanticBackground 15s ease infinite;
+    position: center;
+}
+
+/* Animación sutil del gradiente */
+@keyframes romanticBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container h1 {
+    font-size: 36px;
+    text-align: center;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+
+/* SEGUNDA PANTALLA */
+#secondPage {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* CANVAS UNIVERSO */
+#universe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* CONTENIDO */
+.content {
+    position: absolute;        /* ya no relative */
+    top: 50%;                  /* posición vertical */
+    left: 50%;                 /* posición horizontal */
+    transform: translate(-50%, -50%); /* centra exactamente */
+    z-index: 10;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+}
+/* TEXTO CON EFECTO GRADIENTE */
+#loveMessage {
+    font-size: 32px;           /* un poco más grande */
+    line-height: 1.7;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1, #84fab0);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glowText 6s ease infinite;
+}
+
+@keyframes glowText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
